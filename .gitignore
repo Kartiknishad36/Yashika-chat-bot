@@ -1,0 +1,32 @@
+# Env & secrets
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+
+# Logs & local
+*.log
+bot.log
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Build / deploy
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
