@@ -1,7 +1,8 @@
 import asyncio
 import importlib
-import threading
+import os
 import sys
+import threading
 
 from flask import Flask
 from pyrogram import idle
@@ -15,12 +16,11 @@ from bot.userbot.userbot import userbot
 
 
 async def main():
-    # Validate config
     if not config.BOT_TOKEN or not config.API_ID or not config.API_HASH:
-        LOGGER.error("BOT_TOKEN, API_ID and API_HASH are required in .env")
+        LOGGER.error("BOT_TOKEN, API_ID and API_HASH are required")
         sys.exit(1)
     if not config.MONGO_URL:
-        LOGGER.error("MONGO_URL is required in .env")
+        LOGGER.error("MONGO_URL is required")
         sys.exit(1)
 
     try:
@@ -29,14 +29,12 @@ async def main():
         LOGGER.error(f"Failed to start bot: {e}")
         sys.exit(1)
 
-    # Notify owner
     if config.OWNER_ID:
         try:
             await bot.send_message(config.OWNER_ID, f"<b>{bot.mention}</b> is online ✅")
         except Exception:
-            LOGGER.info("Could not message owner – start the bot in private first.")
+            LOGGER.info("Could not message owner – open the bot in private first.")
 
-    # Load modules
     for mod in ALL_MODULES:
         try:
             importlib.import_module(f"bot.modules.{mod}")
@@ -44,13 +42,11 @@ async def main():
         except Exception as e:
             LOGGER.error(f"Failed to load {mod}: {e}")
 
-    # Restore clones
     try:
         await restart_all_clones()
     except Exception as e:
         LOGGER.error(f"Clone restore error: {e}")
 
-    # ID-Chatbot
     if config.STRING_SESSION:
         try:
             await userbot.start()
@@ -59,7 +55,6 @@ async def main():
         except Exception as e:
             LOGGER.error(f"ID-Chatbot error: {e}")
 
-    # Bot commands menu
     try:
         await bot.set_bot_commands(
             [
@@ -83,25 +78,35 @@ async def main():
     await userbot.stop()
 
 
-# Minimal Flask keep-alive (for free hosts like Render/Koyeb)
+# Health server for Railway / Render (uses $PORT)
 app = Flask(__name__)
 
 
 @app.route("/")
 def home():
-    return "ShizuChat V3 is running"
+    return "Yashika Chat Bot is running ✅", 200
+
+
+@app.route("/health")
+def health():
+    return {"status": "ok"}, 200
 
 
 def run_flask():
-    app.run(host="0.0.0.0", port=8000, debug=False, use_reloader=False)
+    port = int(os.environ.get("PORT", 8080))
+    app.run(host="0.0.0.0", port=port, debug=False, use_reloader=False)
 
 
 if __name__ == "__main__":
     try:
         import uvloop
+
         uvloop.install()
     except ImportError:
         pass
 
     threading.Thread(target=run_flask, daemon=True).start()
-    asyncio.get_event_loop().run_until_complete(main())
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        LOGGER.info("Shutting down...")
