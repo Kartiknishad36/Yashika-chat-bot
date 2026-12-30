@@ -1,12 +1,52 @@
-# Yashika Chat Bot (ShizuChat V3)
+<div align="center">
 
-Clean Telegram **AI + Learning Chatbot** — Railway ready.
+# 🌸 Yashika Chat Bot (ShizuChat V3)
 
-Fast · Modular · Error-handled · No hardcoded secrets
+### Own Telegram AI + Learning Chatbot · Built for Yashika
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=800&color=FF69B4&center=true&vCenter=true&multiline=true&repeat=true&width=520&height=80&lines=Yashika+User+Bot+%C2%B7+AI+Chat;Auto+Chatbot+%2B+Learning;Clone+%C2%B7+Fun+%C2%B7+AFK" alt="typing" />
+
+<br/>
+
+<!-- Yashika User Bot Photo / Avatar -->
+<img src="https://avatars.githubusercontent.com/u/164469009?v=4" alt="Yashika User Bot" width="180" style="border-radius: 50%; border: 4px solid #FF69B4;"/>
+
+<br/><br/>
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pyrogram](https://img.shields.io/badge/Pyrogram-2.x-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Required-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Railway](https://img.shields.io/badge/Railway-Ready-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)
+![License](https://img.shields.io/badge/License-Other-FF2D55?style=for-the-badge)
+
+[![GitHub stars](https://img.shields.io/github/stars/Kartiknishad36/Yashika-chat-bot?style=social)](https://github.com/Kartiknishad36/Yashika-chat-bot)
+[![GitHub forks](https://img.shields.io/github/forks/Kartiknishad36/Yashika-chat-bot?style=social)](https://github.com/Kartiknishad36/Yashika-chat-bot)
+[![GitHub issues](https://img.shields.io/github/issues/Kartiknishad36/Yashika-chat-bot?style=social)](https://github.com/Kartiknishad36/Yashika-chat-bot/issues)
 
 ---
 
-## Features
+### 🚀 One-Click Deploy (All Buttons)
+
+| Platform | Button / Link |
+|:--------:|:-------------|
+| **Railway** | [![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/new) · [railway.app](https://railway.app) |
+| **Render** | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy) · [dashboard.render.com](https://dashboard.render.com/) |
+| **Heroku** | [![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/Kartiknishad36/Yashika-chat-bot) · [dashboard.heroku.com](https://dashboard.heroku.com/) |
+| **Koyeb** | [![Deploy to Koyeb](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/deploy) · [app.koyeb.com](https://app.koyeb.com/) |
+| **Fly.io** | [fly.io/docs](https://fly.io/docs/hands-on/launch-app/) · [fly.io/dashboard](https://fly.io/dashboard) |
+| **Docker** | `docker build -t yashika-bot . && docker run -d --env-file .env -p 8080:8080 yashika-bot` |
+| **VPS** | Any Python 24/7 host (screen / systemd / tmux) |
+| **Replit** | [replit.com](https://replit.com/) · Import this GitHub repo |
+| **GitHub Codespaces** | [github.com/codespaces](https://github.com/codespaces) |
+
+> **Best for this bot:** **Railway** · **Render (Background Worker)** · **Koyeb** · **VPS**  
+> Needs always-on worker (not serverless).
+
+</div>
+
+---
+
+## ✨ Features
 
 | Feature | How |
 |--------|-----|
@@ -22,7 +62,7 @@ Fast · Modular · Error-handled · No hardcoded secrets
 
 ---
 
-## Railway deploy (recommended)
+## 🚂 Railway deploy (recommended)
 
 ### 1. MongoDB
 1. Free cluster: [MongoDB Atlas](https://cloud.mongodb.com)
@@ -59,7 +99,7 @@ Fast · Modular · Error-handled · No hardcoded secrets
 
 ---
 
-## Local run
+## 💻 Local run
 
 ```bash
 git clone https://github.com/Kartiknishad36/Yashika-chat-bot.git
@@ -71,7 +111,7 @@ pip install -U -r requirements.txt
 python -m bot
 ```
 
-## Docker
+## 🐳 Docker
 
 ```bash
 docker build -t yashika-bot .
@@ -80,7 +120,7 @@ docker run -d --env-file .env -p 8080:8080 --name yashika yashika-bot
 
 ---
 
-## Structure
+## 📁 Structure
 
 ```
 bot/
@@ -100,7 +140,7 @@ requirements.txt
 
 ---
 
-## Commands
+## 🛠 Commands
 
 - `/start` `/help` `/ping` `/id`
 - `/ai` `/gemini` `/blackbox`
@@ -110,3 +150,17 @@ requirements.txt
 - `/ban` `/unban` `/restart` (owner/sudo)
 
 Keep tokens private. Never commit `.env`.
+
+---
+
+<div align="center">
+
+### 🌸 Yashika User Bot · Ready to Deploy
+
+<img src="https://img.shields.io/badge/Status-Online%20Ready-00C853?style=for-the-badge" />
+<img src="https://img.shields.io/badge/AI-ChatGPT%20%7C%20Gemini%20%7C%20Bard-7C4DFF?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Clone-Bot%20Support-FF6D00?style=for-the-badge" />
+
+**Star ⭐ the repo if it helps you**
+
+</div>
